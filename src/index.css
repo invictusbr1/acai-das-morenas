@@ -1,135 +1,64 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #fcf9f5;
-  --color-cream-alt: #f5efe7;
-  --color-line: #ebe1d6;
-  --color-line-strong: #d8c9ba;
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
-  --color-acai-950: #2a0a2e;
-  --color-acai-900: #461249;
-  --color-acai-800: #5f1a63;
-  --color-acai-700: #7b2780;
-  --color-acai-100: #f6e7f7;
-
-  --color-morena-green: #16a34a;
-  --color-morena-green-bright: #22c55e;
-  --color-morena-green-dark: #15803d;
-  --color-morena-green-soft: #eaf9ef;
-
-  --color-berry: #e11d48;
-  --color-honey: #d97706;
-  --color-ink: #241326;
-  --color-ink-muted: #5c475f;
-  --color-ink-subtle: #7e6882;
-
-  --font-display: "Fredoka", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-obsidian: #0e0c10;
+  --color-plum-dark: #17101d;
+  --color-acai: #4a1259;
+  --color-acai-bright: #7c2ae8;
+  --color-emerald-brand: #15803d;
+  --color-offwhite: #f4f1ec;
+  --color-stone-soft: #e6e1d8;
+  --color-ink: #141018;
+  --color-muted: #645c6b;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-    overflow-x: clip;
-    background-color: var(--color-cream);
-    color: var(--color-ink);
+    background-color: #0e0c10;
+    color: #f4f1ec;
     font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
+    scroll-behavior: auto; /* Controlled by Lenis */
   }
 
   body {
+    overflow-x: hidden;
     margin: 0;
-    overflow-x: clip;
-    background-color: var(--color-cream);
-    color: var(--color-ink);
-  }
-
-  ::selection {
-    background-color: #d9f99d;
-    color: var(--color-acai-950);
-  }
-
-  a:focus-visible,
-  button:focus-visible,
-  input:focus-visible {
-    outline: 2px solid var(--color-morena-green);
-    outline-offset: 3px;
   }
 }
 
-/* Cartão claro apetitoso com sombra suave */
-.acai-card {
-  background-color: #ffffff;
-  border: 1px solid var(--color-line);
-  box-shadow: 0 2px 6px rgba(42, 10, 46, 0.04), 0 14px 32px -20px rgba(70, 18, 73, 0.16);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
 }
 
-.acai-card:hover {
-  border-color: var(--color-line-strong);
-  box-shadow: 0 6px 14px rgba(42, 10, 46, 0.06), 0 20px 38px -18px rgba(70, 18, 73, 0.22);
+.font-mono-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Ondulação cremosa do açaí dentro do copo (100% GPU) */
-@keyframes acai-wave {
-  0%,
-  100% {
-    transform: translateX(0px);
-  }
-  50% {
-    transform: translateX(-18px);
-  }
-}
-
-.animate-acai-wave {
-  animation: acai-wave 3.6s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Flutuação suave do copo no palco */
-@keyframes cup-float {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
-.animate-cup-float {
-  animation: cup-float 4.8s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Marquee 100% compositor-thread */
+/* Marquee editorial */
 @keyframes marquee-scroll {
-  from {
-    transform: translate3d(0%, 0, 0);
+  0% {
+    transform: translate3d(0, 0, 0);
   }
-  to {
+  100% {
     transform: translate3d(-50%, 0, 0);
   }
 }
 
-.animate-marquee-acai {
+.animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 30s linear infinite;
-}
-
-.marquee-acai-wrap:hover .animate-marquee-acai {
-  animation-play-state: paused;
+  animation: marquee-scroll 26s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .animate-acai-wave,
-  .animate-cup-float,
-  .animate-marquee-acai {
+  .animate-marquee {
     animation: none;
   }
 }
